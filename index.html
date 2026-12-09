@@ -116,7 +116,7 @@
           );
         box-shadow: inset 0 0 110px rgba(0, 0, 0, 0.92),
           0 0 40px rgba(0, 0, 0, 0.85);
-        cursor: pointer;
+        pointer-events: none;
         will-change: transform, opacity;
       }
 
@@ -193,7 +193,7 @@
     <audio
       id="bg-music"
       src="./assets/music.mp3"
-      loop
+      autoplay
       preload="auto"
       playsinline
     ></audio>
@@ -253,7 +253,7 @@
           <button
             id="btn-sound"
             type="button"
-            aria-label="Toggle Background Music"
+            aria-label="Toggle Mute Audio"
             class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-black/55 border border-[#E5C88B]/40 text-[#F7ECD2] backdrop-blur-md hover:border-[#E5C88B] transition cursor-pointer"
           >
             <i data-lucide="volume-2" class="w-4 h-4 text-[#E5C88B]"></i>
@@ -440,12 +440,6 @@
           class="luxury-frame s4-anim max-w-lg w-full rounded-3xl px-6 sm:px-8 py-10 flex flex-col items-center overflow-visible"
         >
           <p
-            class="font-serif-soft italic text-2xl sm:text-3xl text-[#F7ECD2]/90 mb-4"
-          >
-            For full details please stay tuned
-          </p>
-
-          <p
             class="font-royal text-3xl sm:text-5xl tracking-[0.2em] gold-shimmer uppercase font-bold mb-6"
           >
             SEE YOU THERE!
@@ -490,10 +484,8 @@
       <!-- ==================== PLAIN BLACK CURTAINS ONLY ==================== -->
       <div
         id="curtain-system"
-        role="button"
-        tabindex="0"
-        aria-label="Open black curtains"
-        class="fixed inset-0 z-20 overflow-hidden"
+        aria-hidden="true"
+        class="fixed inset-0 z-20 overflow-hidden pointer-events-none"
       >
         <div id="curtain-left" class="stage-curtain stage-curtain-left"></div>
         <div id="curtain-right" class="stage-curtain stage-curtain-right"></div>
@@ -509,15 +501,15 @@
       const VIDEO_START_SEC = 4;
       const VIDEO_CLIP_DURATION = 53;
       const VIDEO_END_SEC = VIDEO_START_SEC + VIDEO_CLIP_DURATION;
-      const SLOW_MO_RATE = 0.78;
+      const SLOW_MO_RATE = 0.62;
       let sequenceFinished = false;
-      let curtainOpenedByUser = false;
+      let sequenceStarted = false;
 
       function applySlowMotion() {
         if (!bgVideo) return;
         try {
-          bgVideo.playbackRate = SLOW_MO_RATE;
           bgVideo.defaultPlaybackRate = SLOW_MO_RATE;
+          bgVideo.playbackRate = SLOW_MO_RATE;
         } catch (e) {}
       }
 
@@ -543,11 +535,19 @@
           seekPreweddingToStart();
         });
 
+        bgVideo.addEventListener("loadeddata", () => {
+          applySlowMotion();
+        });
+
         bgVideo.addEventListener("play", () => {
           applySlowMotion();
         });
 
         bgVideo.addEventListener("timeupdate", () => {
+          if (Math.abs(bgVideo.playbackRate - SLOW_MO_RATE) > 0.01) {
+            applySlowMotion();
+          }
+
           const effectiveEnd = Number.isFinite(bgVideo.duration)
             ? Math.min(VIDEO_END_SEC, bgVideo.duration)
             : VIDEO_END_SEC;
@@ -563,7 +563,7 @@
             bgVideo.classList.remove("hidden");
             if (bgPhoto) bgPhoto.classList.add("hidden");
             applySlowMotion();
-            if (curtainOpenedByUser && !sequenceFinished) {
+            if (sequenceStarted && !sequenceFinished) {
               if (bgVideo.currentTime < VIDEO_START_SEC) {
                 seekPreweddingToStart();
               }
@@ -623,51 +623,142 @@
       updateWeddingCountdown();
       setInterval(updateWeddingCountdown, 1000);
 
-      // ==================== LOCAL AUDIO ENGINE (./assets/music.mp3) ====================
+      // ==================== LOCAL AUDIO ENGINE (./assets/music.mp3, AUTOPLAY FROM 00:00, FADE OUT AT 53s) ====================
       const bgMusic = document.getElementById("bg-music");
       const btnSound = document.getElementById("btn-sound");
-      let isMusicPlaying = false;
-      let userMutedManually = false;
+      const TARGET_MUSIC_VOLUME = 0.8;
+      let isAudioMuted = false;
+      let autoplayAttempted = false;
+      let audioFadeTween = null;
 
-      function setSoundUI(playing) {
-        isMusicPlaying = playing;
-        btnSound.innerHTML = playing
+      function updateMuteButtonUI() {
+        if (!btnSound) return;
+        const showUnmuted =
+          !isAudioMuted && bgMusic && !bgMusic.muted && !bgMusic.paused;
+        btnSound.innerHTML = showUnmuted
           ? '<i data-lucide="volume-2" class="w-4 h-4 text-[#E5C88B]"></i>'
           : '<i data-lucide="volume-x" class="w-4 h-4 text-[#E5C88B]"></i>';
         lucide.createIcons();
       }
 
-      function triggerMusicPlay() {
-        if (!bgMusic || userMutedManually) return;
-        bgMusic.volume = 0.8;
+      function autoplayAudioOnPageOpen() {
+        if (!bgMusic || sequenceFinished || autoplayAttempted) return;
+        autoplayAttempted = true;
+        if (audioFadeTween) {
+          audioFadeTween.kill();
+          audioFadeTween = null;
+        }
+        bgMusic.currentTime = 0;
+        bgMusic.muted = isAudioMuted;
+        bgMusic.volume = isAudioMuted ? 0 : TARGET_MUSIC_VOLUME;
+
         bgMusic
           .play()
-          .then(() => setSoundUI(true))
-          .catch(() => setSoundUI(false));
+          .then(() => {
+            updateMuteButtonUI();
+          })
+          .catch(() => {
+            // Keep playback timeline alive silently if browser blocks audible autoplay prior to gesture
+            bgMusic.muted = true;
+            bgMusic.volume = 0;
+            bgMusic.play().catch(() => {});
+            updateMuteButtonUI();
+          });
+      }
+
+      function stopMusicSmoothly(atTime, fadeDuration = 3.5) {
+        if (!bgMusic || !mainTimeline) return;
+        const fadeStart = Math.max(0, atTime - fadeDuration);
+        mainTimeline.call(
+          () => {
+            if (!bgMusic || bgMusic.paused || bgMusic.muted) return;
+            if (audioFadeTween) audioFadeTween.kill();
+            audioFadeTween = gsap.to(bgMusic, {
+              volume: 0,
+              duration: fadeDuration,
+              ease: "sine.inOut",
+            });
+          },
+          null,
+          fadeStart
+        );
+        mainTimeline.call(
+          () => {
+            if (audioFadeTween) {
+              audioFadeTween.kill();
+              audioFadeTween = null;
+            }
+            bgMusic.pause();
+            bgMusic.currentTime = 0;
+            bgMusic.volume = isAudioMuted ? 0 : TARGET_MUSIC_VOLUME;
+            updateMuteButtonUI();
+          },
+          null,
+          atTime
+        );
       }
 
       if (bgMusic) {
-        bgMusic.addEventListener("play", () => setSoundUI(true));
-        bgMusic.addEventListener("pause", () => setSoundUI(false));
+        bgMusic.volume = TARGET_MUSIC_VOLUME;
+        bgMusic.addEventListener("play", updateMuteButtonUI);
+        bgMusic.addEventListener("pause", updateMuteButtonUI);
+        bgMusic.addEventListener("volumechange", updateMuteButtonUI);
+        bgMusic.addEventListener("ended", updateMuteButtonUI);
+        bgMusic.addEventListener("canplay", () => {
+          if (!sequenceFinished && bgMusic.paused) {
+            autoplayAttempted = false;
+            autoplayAudioOnPageOpen();
+          }
+        });
       }
 
-      btnSound.addEventListener("click", function () {
-        if (!bgMusic) return;
-        if (isMusicPlaying) {
-          userMutedManually = true;
-          bgMusic.pause();
-          setSoundUI(false);
-        } else {
-          userMutedManually = false;
-          bgMusic.volume = 0.8;
-          bgMusic
-            .play()
-            .then(() => setSoundUI(true))
-            .catch(() => setSoundUI(false));
+      if (btnSound) {
+        btnSound.addEventListener("click", function (e) {
+          e.stopPropagation();
+          if (!bgMusic) return;
+          if (audioFadeTween) {
+            audioFadeTween.kill();
+            audioFadeTween = null;
+          }
+
+          if (!isAudioMuted && !bgMusic.muted && !bgMusic.paused) {
+            isAudioMuted = true;
+            bgMusic.muted = true;
+            bgMusic.volume = 0;
+            updateMuteButtonUI();
+          } else {
+            isAudioMuted = false;
+            if (sequenceFinished || bgMusic.ended) {
+              bgMusic.currentTime = 0;
+            }
+            bgMusic.muted = false;
+            bgMusic.volume = TARGET_MUSIC_VOLUME;
+            bgMusic.play().catch(() => {});
+            updateMuteButtonUI();
+          }
+        });
+      }
+
+      function enableSoundIfBlocked() {
+        if (sequenceFinished || isAudioMuted || !bgMusic) return;
+        if (bgMusic.muted || bgMusic.paused) {
+          bgMusic.muted = false;
+          bgMusic.volume = TARGET_MUSIC_VOLUME;
+          bgMusic.play().catch(() => {});
+          updateMuteButtonUI();
         }
+      }
+
+      window.addEventListener("pointerdown", enableSoundIfBlocked, {
+        passive: true,
       });
+      window.addEventListener("touchstart", enableSoundIfBlocked, {
+        passive: true,
+      });
+      window.addEventListener("keydown", enableSoundIfBlocked);
 
       // ==================== STARLIGHT & GOLD DUST CANVAS ====================
+
       (function initStars() {
         const canvas = document.getElementById("starlight-canvas");
         const ctx = canvas.getContext("2d");
@@ -715,14 +806,20 @@
         render();
       })();
 
-      // ==================== 53-SECOND BLACK CURTAIN TIMELINE (12s CLOSING) ====================
-      const curtainSystem = document.getElementById("curtain-system");
+      // ==================== 53-SECOND BLACK CURTAIN TIMELINE (AUTO OPEN AFTER 2s DELAY) ====================
+      const AUTO_OPEN_DELAY_SEC = 2;
+      const TOTAL_SEQUENCE_SEC = 53;
       let mainTimeline = null;
 
       function play45SecondSequence() {
         if (mainTimeline) mainTimeline.kill();
+        sequenceStarted = true;
         sequenceFinished = false;
-        triggerMusicPlay();
+
+        if (bgMusic && bgMusic.paused) {
+          autoplayAttempted = false;
+          autoplayAudioOnPageOpen();
+        }
 
         if (bgVideo && !bgVideo.classList.contains("hidden")) {
           seekPreweddingToStart();
@@ -733,7 +830,6 @@
         const detailsCard = document.getElementById("details-card");
         if (detailsCard) detailsCard.classList.add("hidden");
 
-        curtainSystem.style.pointerEvents = "none";
         gsap.set("#curtain-left", { xPercent: 0, autoAlpha: 1 });
         gsap.set("#curtain-right", { xPercent: 0, autoAlpha: 1 });
         gsap.set(".story-stage", { autoAlpha: 0, y: 26, scale: 0.985 });
@@ -747,11 +843,29 @@
           onComplete: () => {
             sequenceFinished = true;
             if (bgVideo) bgVideo.pause();
+            if (audioFadeTween) {
+              audioFadeTween.kill();
+              audioFadeTween = null;
+            }
+            if (bgMusic) {
+              bgMusic.pause();
+              bgMusic.currentTime = 0;
+              bgMusic.volume = isAudioMuted ? 0 : TARGET_MUSIC_VOLUME;
+              updateMuteButtonUI();
+            }
           },
         });
 
         mainTimeline
-          .to(progressTracker, { sec: 53, duration: 53, ease: "none" }, 0)
+          .to(
+            progressTracker,
+            {
+              sec: TOTAL_SEQUENCE_SEC,
+              duration: TOTAL_SEQUENCE_SEC,
+              ease: "none",
+            },
+            0
+          )
 
           // 1. Open Black Curtains Smoothly (0.0s -> 5.0s)
           .to(
@@ -986,23 +1100,13 @@
             },
             41.0
           );
+
+        // 7. Smooth Audio Fade-Out & Stop at 53.0s
+        stopMusicSmoothly(TOTAL_SEQUENCE_SEC, 3.5);
       }
 
-      function handleCurtainTrigger() {
-        if (curtainOpenedByUser) return;
-        curtainOpenedByUser = true;
-        play45SecondSequence();
-      }
-
-      if (curtainSystem) {
-        curtainSystem.addEventListener("click", handleCurtainTrigger);
-        curtainSystem.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            handleCurtainTrigger();
-          }
-        });
-      }
+      autoplayAudioOnPageOpen();
+      gsap.delayedCall(AUTO_OPEN_DELAY_SEC, play45SecondSequence);
     </script>
   </body>
 </html>
