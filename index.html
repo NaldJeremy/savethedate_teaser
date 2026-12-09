@@ -94,29 +94,29 @@
         }
       }
 
-      /* Deeper Dark Velvet Stage Curtains */
+      /* Plain Black Stage Curtains (No Gold Line, No Bow, No Bottom Text) */
       .stage-curtain {
         position: absolute;
         top: 0;
         bottom: 0;
-        width: 53%;
-        background-color: #380509;
+        width: 52%;
+        background-color: #08080a;
         background-image: repeating-linear-gradient(
             90deg,
-            rgba(12, 1, 2, 0.88) 0px,
-            rgba(86, 10, 16, 0.88) 16px,
-            rgba(255, 185, 165, 0.09) 26px,
-            rgba(46, 4, 8, 0.9) 40px,
-            rgba(10, 1, 2, 0.92) 54px
+            rgba(0, 0, 0, 0.95) 0px,
+            rgba(24, 24, 28, 0.92) 18px,
+            rgba(255, 255, 255, 0.035) 28px,
+            rgba(10, 10, 12, 0.95) 42px,
+            rgba(0, 0, 0, 0.98) 56px
           ),
           radial-gradient(
-            circle at 50% 42%,
-            rgba(165, 28, 36, 0.16) 0%,
-            rgba(0, 0, 0, 0.25) 48%,
-            rgba(0, 0, 0, 0.82) 100%
+            circle at 50% 50%,
+            rgba(20, 20, 24, 0.25) 0%,
+            rgba(0, 0, 0, 0.88) 100%
           );
-        box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.82),
-          0 0 45px rgba(0, 0, 0, 0.72);
+        box-shadow: inset 0 0 110px rgba(0, 0, 0, 0.92),
+          0 0 40px rgba(0, 0, 0, 0.85);
+        cursor: pointer;
         will-change: transform, opacity;
       }
 
@@ -126,117 +126,6 @@
 
       .stage-curtain-right {
         right: 0;
-      }
-
-      /* Champagne Gold Horizontal Sash (Centered Slightly Higher) */
-      .sash-band {
-        position: absolute;
-        top: calc(50% - 28px);
-        height: 42px;
-        width: 52%;
-        transform: translateY(-50%);
-        background: linear-gradient(
-          180deg,
-          #825c1d 0%,
-          #f5e3b8 24%,
-          #cfa95c 52%,
-          #f8eccd 78%,
-          #725016 100%
-        );
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65),
-          inset 0 1px 0 rgba(255, 253, 244, 0.75),
-          inset 0 -1px 0 rgba(58, 36, 6, 0.75);
-        will-change: transform, opacity;
-      }
-
-      .sash-left {
-        left: 0;
-        transform-origin: left center;
-      }
-
-      .sash-right {
-        right: 0;
-        transform-origin: right center;
-      }
-
-      /* Center Bow & Click Here Capsule Button */
-      .bow-hero-assembly {
-        position: relative;
-        z-index: 25;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        transform: translateY(-28px);
-        cursor: pointer;
-        user-select: none;
-        will-change: transform, opacity;
-      }
-
-      .bow-svg-wrap {
-        width: min(430px, 88vw);
-        filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.72));
-        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      .bow-hero-assembly:hover .bow-svg-wrap {
-        transform: scale(1.03);
-      }
-
-      @keyframes capsuleGlow {
-        0%,
-        100% {
-          box-shadow: 0 6px 22px rgba(247, 224, 168, 0.45),
-            0 12px 28px rgba(0, 0, 0, 0.65),
-            inset 0 1px 1px rgba(255, 255, 255, 0.9);
-        }
-        50% {
-          box-shadow: 0 8px 30px rgba(255, 236, 186, 0.72),
-            0 14px 32px rgba(0, 0, 0, 0.72),
-            inset 0 1px 2px rgba(255, 255, 255, 1);
-        }
-      }
-
-      @keyframes arrowNudge {
-        0%,
-        100% {
-          transform: translateX(0);
-        }
-        50% {
-          transform: translateX(5px);
-        }
-      }
-
-      .click-capsule-btn {
-        margin-top: -136px;
-        position: relative;
-        z-index: 30;
-        padding: 12px 28px;
-        border-radius: 9999px;
-        background: linear-gradient(
-          180deg,
-          #fff6de 0%,
-          #ebd092 48%,
-          #cfa657 100%
-        );
-        border: 2px solid #f7e5b7;
-        outline: 2px solid rgba(92, 56, 14, 0.75);
-        color: #2f1a0a;
-        animation: capsuleGlow 2.4s ease-in-out infinite;
-        transition: transform 0.25s ease;
-      }
-
-      .bow-hero-assembly:hover .click-capsule-btn {
-        transform: translateY(-2px) scale(1.03);
-      }
-
-      .bow-hero-assembly:active .click-capsule-btn {
-        transform: scale(0.97);
-      }
-
-      .click-arrow-anim {
-        display: inline-block;
-        animation: arrowNudge 1.15s ease-in-out infinite;
       }
 
       /* Ken Burns Fallback for Mood Photo */
@@ -377,35 +266,32 @@
         <div
           class="max-w-xl w-full flex flex-col items-center overflow-visible px-2"
         >
-          <span
-            class="s1-anim font-royal text-xs sm:text-sm tracking-[0.32em] text-[#E5C88B] uppercase mb-4"
+          <p
+            class="s1-anim font-serif-soft italic text-xl sm:text-2xl text-[#F7ECD2]/90 max-w-md px-2 mb-6"
           >
-            A Celestial &amp; Coastal Union
-          </span>
-          <div
-            class="s1-anim w-20 h-[1px] bg-gradient-to-r from-transparent via-[#E5C88B] to-transparent mb-6"
-          ></div>
+            Where the ocean meets the sky, our forever begins.
+          </p>
 
           <h1
-            class="s1-anim font-script text-8xl sm:text-9xl gold-shimmer select-none"
+            class="s1-anim font-editorial text-4xl sm:text-6xl tracking-[0.22em] gold-shimmer uppercase select-none"
           >
-            Save
+            SAVE
           </h1>
           <p
-            class="s1-anim font-serif-soft italic text-3xl sm:text-4xl text-[#F7ECD2]/90 my-1"
+            class="s1-anim font-script text-5xl sm:text-6xl text-[#F7ECD2]/95 my-1 select-none"
           >
             the
           </p>
           <h2
-            class="s1-anim font-script text-8xl sm:text-9xl gold-shimmer select-none"
+            class="s1-anim font-editorial text-4xl sm:text-6xl tracking-[0.22em] gold-shimmer uppercase select-none"
           >
-            Date
+            DATE
           </h2>
 
           <p
-            class="s1-anim mt-7 font-serif-soft italic text-2xl sm:text-3xl text-[#F7ECD2]/85 max-w-sm px-2"
+            class="s1-anim mt-8 font-serif-soft italic text-lg sm:text-xl tracking-[0.06em] text-[#E5C88B]/90"
           >
-            Where starlight meets the quiet tide in Bali
+            #fiNALDecisionforevER
           </p>
         </div>
       </section>
@@ -457,90 +343,90 @@
       <!-- ==================== SCENE 3: DATE, LOCATION & LIVE COUNTDOWN TO FEB 26, 2028 ==================== -->
       <section id="scene-3" class="story-stage z-10">
         <div
-          class="luxury-frame s3-anim max-w-lg w-full rounded-3xl px-5 sm:px-8 py-9 flex flex-col items-center overflow-visible"
+          class="luxury-frame s3-anim max-w-md w-full rounded-2xl px-4 sm:px-6 py-6 flex flex-col items-center overflow-visible"
         >
           <div
-            class="w-12 h-12 rounded-full border border-[#E5C88B]/45 bg-black/50 flex items-center justify-center mb-4"
+            class="w-10 h-10 rounded-full border border-[#E5C88B]/45 bg-black/50 flex items-center justify-center mb-3"
           >
-            <i data-lucide="calendar-heart" class="w-6 h-6 text-[#E5C88B]"></i>
+            <i data-lucide="calendar-heart" class="w-5 h-5 text-[#E5C88B]"></i>
           </div>
 
           <p
-            class="font-royal text-xs sm:text-sm tracking-[0.28em] text-[#E5C88B] uppercase mb-2"
+            class="font-royal text-[11px] tracking-[0.26em] text-[#E5C88B] uppercase mb-1.5"
           >
             Counting Down To The Day
           </p>
 
           <h3
-            class="font-editorial text-3xl sm:text-5xl tracking-[0.08em] text-[#FFF8E7] uppercase"
+            class="font-editorial text-2xl sm:text-3xl tracking-[0.08em] text-[#FFF8E7] uppercase"
           >
             FEBRUARY 26, 2028
           </h3>
 
           <p
-            class="font-serif-soft italic text-2xl sm:text-3xl text-[#E5C88B] mt-1.5 mb-5"
+            class="font-serif-soft italic text-lg sm:text-xl text-[#E5C88B] mt-1 mb-4"
           >
             BALI &bull; INDONESIA
           </p>
 
           <!-- Real-Time Timestamp Countdown Grid -->
-          <div class="grid grid-cols-4 gap-2 sm:gap-3 w-full mb-5">
+          <div class="grid grid-cols-4 gap-2 w-full mb-4">
             <div
-              class="countdown-box rounded-2xl py-3 px-1.5 flex flex-col items-center"
+              class="countdown-box rounded-xl py-2 px-1 flex flex-col items-center"
             >
               <span
                 id="cd-days"
-                class="font-editorial text-2xl sm:text-3xl gold-shimmer font-semibold"
+                class="font-editorial text-xl sm:text-2xl gold-shimmer font-semibold"
                 >000</span
               >
               <span
-                class="font-royal text-[10px] tracking-[0.18em] text-[#F7ECD2]/75 uppercase mt-1"
+                class="font-royal text-[9px] tracking-[0.16em] text-[#F7ECD2]/75 uppercase mt-0.5"
                 >Days</span
               >
             </div>
             <div
-              class="countdown-box rounded-2xl py-3 px-1.5 flex flex-col items-center"
+              class="countdown-box rounded-xl py-2 px-1 flex flex-col items-center"
             >
               <span
                 id="cd-hours"
-                class="font-editorial text-2xl sm:text-3xl gold-shimmer font-semibold"
+                class="font-editorial text-xl sm:text-2xl gold-shimmer font-semibold"
                 >00</span
               >
               <span
-                class="font-royal text-[10px] tracking-[0.18em] text-[#F7ECD2]/75 uppercase mt-1"
+                class="font-royal text-[9px] tracking-[0.16em] text-[#F7ECD2]/75 uppercase mt-0.5"
                 >Hours</span
               >
             </div>
             <div
-              class="countdown-box rounded-2xl py-3 px-1.5 flex flex-col items-center"
+              class="countdown-box rounded-xl py-2 px-1 flex flex-col items-center"
             >
               <span
                 id="cd-mins"
-                class="font-editorial text-2xl sm:text-3xl gold-shimmer font-semibold"
+                class="font-editorial text-xl sm:text-2xl gold-shimmer font-semibold"
                 >00</span
               >
               <span
-                class="font-royal text-[10px] tracking-[0.18em] text-[#F7ECD2]/75 uppercase mt-1"
+                class="font-royal text-[9px] tracking-[0.16em] text-[#F7ECD2]/75 uppercase mt-0.5"
                 >Mins</span
               >
             </div>
             <div
-              class="countdown-box rounded-2xl py-3 px-1.5 flex flex-col items-center"
+              class="countdown-box rounded-xl py-2 px-1 flex flex-col items-center"
             >
               <span
                 id="cd-secs"
-                class="font-editorial text-2xl sm:text-3xl gold-shimmer font-semibold"
+                class="font-editorial text-xl sm:text-2xl gold-shimmer font-semibold"
                 >00</span
               >
               <span
-                class="font-royal text-[10px] tracking-[0.18em] text-[#F7ECD2]/75 uppercase mt-1"
+                class="font-royal text-[9px] tracking-[0.16em] text-[#F7ECD2]/75 uppercase mt-0.5"
                 >Secs</span
               >
             </div>
           </div>
 
           <p
-            class="font-serif-soft text-lg sm:text-xl text-[#F7ECD2]/85 max-w-sm"
+            class="font-serif-soft text-base sm:text-lg text-[#F7ECD2]/85 max-w-xs"
           >
             An intimate celebration under the night sky and coastal breeze,
             welcoming the chapter of our forever.
@@ -601,240 +487,16 @@
         </div>
       </section>
 
-      <!-- ==================== VELVET CURTAINS + BOW AT CENTER + LOWER EDITORIAL TITLE ==================== -->
-      <div id="curtain-system" class="fixed inset-0 z-20 overflow-hidden">
+      <!-- ==================== PLAIN BLACK CURTAINS ONLY ==================== -->
+      <div
+        id="curtain-system"
+        role="button"
+        tabindex="0"
+        aria-label="Open black curtains"
+        class="fixed inset-0 z-20 overflow-hidden"
+      >
         <div id="curtain-left" class="stage-curtain stage-curtain-left"></div>
         <div id="curtain-right" class="stage-curtain stage-curtain-right"></div>
-
-        <!-- Horizontal Champagne Sash -->
-        <div id="sash-left" class="sash-band sash-left"></div>
-        <div id="sash-right" class="sash-band sash-right"></div>
-
-        <!-- Center Ornate Velvet & Gold Bow + CLICK HERE > Trigger -->
-        <div
-          id="ribbon-center-stage"
-          class="absolute inset-0 flex items-center justify-center z-20 pointer-events-none"
-        >
-          <div
-            id="btn-open-curtain"
-            role="button"
-            tabindex="0"
-            aria-label="Click here to untie the ribbon and open the curtains"
-            class="bow-hero-assembly pointer-events-auto"
-          >
-            <svg
-              viewBox="0 0 460 360"
-              class="bow-svg-wrap"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <defs>
-                <linearGradient
-                  id="velvetRedGrad"
-                  x1="0%"
-                  y1="0%"
-                  x2="100%"
-                  y2="100%"
-                >
-                  <stop offset="0%" stop-color="#8c121a" />
-                  <stop offset="48%" stop-color="#5a080e" />
-                  <stop offset="100%" stop-color="#2c0205" />
-                </linearGradient>
-                <linearGradient
-                  id="velvetFoldShadow"
-                  x1="0%"
-                  y1="0%"
-                  x2="0%"
-                  y2="100%"
-                >
-                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16" />
-                  <stop offset="50%" stop-color="#000000" stop-opacity="0.18" />
-                  <stop
-                    offset="100%"
-                    stop-color="#000000"
-                    stop-opacity="0.62"
-                  />
-                </linearGradient>
-                <linearGradient
-                  id="goldTrimGrad"
-                  x1="0%"
-                  y1="0%"
-                  x2="100%"
-                  y2="0%"
-                >
-                  <stop offset="0%" stop-color="#b98e3e" />
-                  <stop offset="30%" stop-color="#f9e9be" />
-                  <stop offset="65%" stop-color="#deb86a" />
-                  <stop offset="100%" stop-color="#fff4d4" />
-                </linearGradient>
-              </defs>
-
-              <!-- Left & Right Wavy Ribbon Tails -->
-              <g id="bow-tails">
-                <path
-                  d="M 205 170 C 175 210, 195 245, 165 280 C 142 305, 118 318, 92 328 L 106 346 L 132 332 L 146 354 C 178 334, 206 302, 222 260 C 231 235, 232 198, 226 172 Z"
-                  fill="url(#velvetRedGrad)"
-                  stroke="url(#goldTrimGrad)"
-                  stroke-width="7"
-                  stroke-linejoin="round"
-                />
-                <path
-                  d="M 205 170 C 175 210, 195 245, 165 280 C 142 305, 118 318, 92 328 L 106 346 L 132 332 L 146 354 C 178 334, 206 302, 222 260 C 231 235, 232 198, 226 172 Z"
-                  fill="url(#velvetFoldShadow)"
-                />
-
-                <path
-                  d="M 255 170 C 285 210, 265 245, 295 280 C 318 305, 342 318, 368 328 L 354 346 L 328 332 L 314 354 C 282 334, 254 302, 238 260 C 229 235, 228 198, 234 172 Z"
-                  fill="url(#velvetRedGrad)"
-                  stroke="url(#goldTrimGrad)"
-                  stroke-width="7"
-                  stroke-linejoin="round"
-                />
-                <path
-                  d="M 255 170 C 285 210, 265 245, 295 280 C 318 305, 342 318, 368 328 L 354 346 L 328 332 L 314 354 C 282 334, 254 302, 238 260 C 229 235, 228 198, 234 172 Z"
-                  fill="url(#velvetFoldShadow)"
-                />
-              </g>
-
-              <!-- Lower Bow Loops -->
-              <g id="bow-lower-loops">
-                <path
-                  d="M 212 162 C 165 152, 118 168, 94 202 C 118 228, 168 232, 214 192 Z"
-                  fill="url(#velvetRedGrad)"
-                  stroke="url(#goldTrimGrad)"
-                  stroke-width="7"
-                  stroke-linejoin="round"
-                />
-                <path
-                  d="M 212 162 C 165 152, 118 168, 94 202 C 118 228, 168 232, 214 192 Z"
-                  fill="url(#velvetFoldShadow)"
-                />
-
-                <path
-                  d="M 248 162 C 295 152, 342 168, 366 202 C 342 228, 292 232, 246 192 Z"
-                  fill="url(#velvetRedGrad)"
-                  stroke="url(#goldTrimGrad)"
-                  stroke-width="7"
-                  stroke-linejoin="round"
-                />
-                <path
-                  d="M 248 162 C 295 152, 342 168, 366 202 C 342 228, 292 232, 246 192 Z"
-                  fill="url(#velvetFoldShadow)"
-                />
-              </g>
-
-              <!-- Upper Bow Loops -->
-              <g id="bow-upper-loops">
-                <path
-                  d="M 214 148 C 175 96, 118 82, 84 114 C 102 152, 155 168, 212 162 Z"
-                  fill="url(#velvetRedGrad)"
-                  stroke="url(#goldTrimGrad)"
-                  stroke-width="7"
-                  stroke-linejoin="round"
-                />
-                <path
-                  d="M 214 148 C 175 96, 118 82, 84 114 C 102 152, 155 168, 212 162 Z"
-                  fill="url(#velvetFoldShadow)"
-                />
-
-                <path
-                  d="M 246 148 C 285 96, 342 82, 376 114 C 358 152, 305 168, 248 162 Z"
-                  fill="url(#velvetRedGrad)"
-                  stroke="url(#goldTrimGrad)"
-                  stroke-width="7"
-                  stroke-linejoin="round"
-                />
-                <path
-                  d="M 246 148 C 285 96, 342 82, 376 114 C 358 152, 305 168, 248 162 Z"
-                  fill="url(#velvetFoldShadow)"
-                />
-              </g>
-
-              <!-- Gold Fringe Accents -->
-              <g stroke="#f3d58d" stroke-width="2.2" stroke-linecap="round">
-                <line x1="104" y1="104" x2="96" y2="96" />
-                <line x1="116" y1="98" x2="110" y2="89" />
-                <line x1="130" y1="94" x2="126" y2="85" />
-                <line x1="356" y1="104" x2="364" y2="96" />
-                <line x1="344" y1="98" x2="350" y2="89" />
-                <line x1="330" y1="94" x2="334" y2="85" />
-                <line x1="104" y1="208" x2="95" y2="216" />
-                <line x1="118" y1="216" x2="111" y2="225" />
-                <line x1="356" y1="208" x2="365" y2="216" />
-                <line x1="342" y1="216" x2="349" y2="225" />
-              </g>
-
-              <!-- Center Velvet Knot -->
-              <rect
-                x="208"
-                y="142"
-                width="44"
-                height="48"
-                rx="11"
-                fill="url(#velvetRedGrad)"
-                stroke="url(#goldTrimGrad)"
-                stroke-width="5.5"
-              />
-            </svg>
-
-            <!-- Interactive CLICK HERE > Capsule Button -->
-            <span
-              class="click-capsule-btn inline-flex items-center gap-2 font-royal text-xs sm:text-sm font-bold tracking-[0.2em] uppercase"
-            >
-              <span>CLICK HERE</span>
-              <span class="click-arrow-anim font-sans font-extrabold text-sm"
-                >&gt;</span
-              >
-            </span>
-          </div>
-        </div>
-
-        <!-- Lower Curtain Editorial Title Block (Positioned at Bottom) -->
-        <div
-          id="curtain-footer-text"
-          class="fixed bottom-6 inset-x-0 z-20 pointer-events-none flex flex-col items-center text-center px-4 max-w-xl mx-auto"
-        >
-          <p
-            class="font-royal text-[11px] sm:text-xs tracking-[0.26em] text-[#F7E6BE] uppercase drop-shadow"
-          >
-            SAVE THE DATE
-          </p>
-
-          <!-- Starburst Emblem -->
-          <svg
-            viewBox="0 0 80 80"
-            class="w-10 h-10 sm:w-12 sm:h-12 my-1 drop-shadow-[0_0_12px_rgba(247,225,170,0.65)]"
-            fill="none"
-          >
-            <path
-              d="M40 6 L43.5 34.5 L72 40 L43.5 45.5 L40 74 L36.5 45.5 L8 40 L36.5 34.5 Z"
-              fill="#F3DA9E"
-            />
-            <path
-              d="M18 18 L37.5 36.5 L58 18 L43.5 38.5 L62 58 L41.5 43.5 L22 62 L36.5 41.5 Z"
-              fill="#DFB868"
-              opacity="0.8"
-            />
-            <circle cx="40" cy="40" r="4" fill="#FFF8E2" />
-          </svg>
-
-          <p
-            class="font-royal text-[11px] sm:text-xs tracking-[0.24em] text-[#F6E3B5] uppercase mb-0.5"
-          >
-            A CELESTIAL &amp; COASTAL UNION
-          </p>
-
-          <h1
-            class="font-script text-5xl sm:text-6xl text-[#F4D68E] drop-shadow-[0_4px_14px_rgba(0,0,0,0.85)] px-3"
-          >
-            Ronald &amp; Erika
-          </h1>
-
-          <p
-            class="font-royal text-[11px] sm:text-xs tracking-[0.22em] text-[#F6E3B5] uppercase mt-0.5"
-          >
-            FEBRUARY 26, 2028 &bull; BALI - INDONESIA
-          </p>
-        </div>
       </div>
     </main>
 
@@ -1053,9 +715,8 @@
         render();
       })();
 
-      // ==================== 53-SECOND VELVET CURTAIN + BOW TIMELINE (12s CLOSING) ====================
+      // ==================== 53-SECOND BLACK CURTAIN TIMELINE (12s CLOSING) ====================
       const curtainSystem = document.getElementById("curtain-system");
-      const btnOpenCurtain = document.getElementById("btn-open-curtain");
       let mainTimeline = null;
 
       function play45SecondSequence() {
@@ -1092,49 +753,7 @@
         mainTimeline
           .to(progressTracker, { sec: 53, duration: 53, ease: "none" }, 0)
 
-          // 1. Untie Bow & Open Velvet Curtains Smoothly (0.0s -> 5.4s)
-          .to(
-            "#curtain-footer-text",
-            {
-              y: 24,
-              autoAlpha: 0,
-              duration: 0.9,
-              ease: "power2.inOut",
-            },
-            0
-          )
-          .to(
-            "#btn-open-curtain",
-            {
-              scale: 1.16,
-              autoAlpha: 0,
-              duration: 0.75,
-              ease: "power2.out",
-            },
-            0
-          )
-          .to(
-            "#sash-left",
-            {
-              xPercent: -105,
-              scaleX: 0.3,
-              autoAlpha: 0,
-              duration: 1.35,
-              ease: "power2.inOut",
-            },
-            0.12
-          )
-          .to(
-            "#sash-right",
-            {
-              xPercent: 105,
-              scaleX: 0.3,
-              autoAlpha: 0,
-              duration: 1.35,
-              ease: "power2.inOut",
-            },
-            0.12
-          )
+          // 1. Open Black Curtains Smoothly (0.0s -> 5.0s)
           .to(
             "#curtain-left",
             {
@@ -1142,16 +761,16 @@
               duration: 4.5,
               ease: "power2.inOut",
             },
-            0.55
+            0.1
           )
           .to(
             "#curtain-left",
             {
               autoAlpha: 0,
-              duration: 0.5,
+              duration: 0.45,
               ease: "sine.out",
             },
-            5.0
+            4.55
           )
           .to(
             "#curtain-right",
@@ -1160,39 +779,39 @@
               duration: 4.5,
               ease: "power2.inOut",
             },
-            0.55
+            0.1
           )
           .to(
             "#curtain-right",
             {
               autoAlpha: 0,
-              duration: 0.5,
+              duration: 0.45,
               ease: "sine.out",
             },
-            5.0
+            4.55
           )
           .to(
             bgPhoto,
             {
               opacity: 0.8,
-              duration: 4.6,
+              duration: 4.5,
               ease: "sine.inOut",
             },
-            0.55
+            0.1
           )
 
-          // 2. Scene 1: Save the Date (2.8s -> 11.3s)
+          // 2. Scene 1: Save the Date (2.6s -> 11.3s)
           .call(
             () => {
               document.getElementById("scene-1").classList.add("is-active");
             },
             null,
-            2.8
+            2.6
           )
           .to(
             "#scene-1",
             { autoAlpha: 1, y: 0, scale: 1, duration: 1.6, ease: "power2.out" },
-            2.8
+            2.6
           )
           .from(
             ".s1-anim",
@@ -1203,7 +822,7 @@
               duration: 1.5,
               ease: "power2.out",
             },
-            3.0
+            2.8
           )
           .to(
             "#scene-1",
@@ -1347,7 +966,7 @@
             41.2
           )
 
-          // 6. Smooth Velvet Curtain Closing (12.0s duration, 41.0s -> 53.0s)
+          // 6. Smooth Black Curtain Closing (12.0s duration, 41.0s -> 53.0s)
           .set(["#curtain-left", "#curtain-right"], { autoAlpha: 1 }, 41.0)
           .to(
             "#curtain-left",
@@ -1369,38 +988,15 @@
           );
       }
 
-      window.addEventListener("DOMContentLoaded", () => {
-        gsap.from("#curtain-footer-text", {
-          y: 18,
-          opacity: 0,
-          duration: 1.1,
-          ease: "power2.out",
-        });
-        gsap.from(["#sash-left", "#sash-right"], {
-          scaleX: 0,
-          opacity: 0,
-          duration: 0.95,
-          delay: 0.15,
-          ease: "power2.out",
-        });
-        gsap.from("#btn-open-curtain", {
-          scale: 0.84,
-          opacity: 0,
-          duration: 1.0,
-          delay: 0.35,
-          ease: "back.out(1.4)",
-        });
-      });
-
       function handleCurtainTrigger() {
         if (curtainOpenedByUser) return;
         curtainOpenedByUser = true;
         play45SecondSequence();
       }
 
-      if (btnOpenCurtain) {
-        btnOpenCurtain.addEventListener("click", handleCurtainTrigger);
-        btnOpenCurtain.addEventListener("keydown", (e) => {
+      if (curtainSystem) {
+        curtainSystem.addEventListener("click", handleCurtainTrigger);
+        curtainSystem.addEventListener("keydown", (e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
             handleCurtainTrigger();
